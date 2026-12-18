@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=2899980e11b1f7ac228f201726a40fa329ec18ca03b618128ca3e312aed917ab -->
+<!-- phil-dev source-sha256=c7d88d3349bcac6600719b8f832f245a940c68762d01786df07baab4f5183c7f -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,16 @@
 Tous les changements notables de `phil/webauthn-step-up` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-18
+
+### Ajouté
+
+- `Cache\CacheStore`, les défis et les confirmations dans un pool de cache PSR-6 que tous les serveurs joignent, prêt
+  pour les sessions partagées entre serveurs : des clés de 64 caractères, condensés de la personne et de l'action, que
+  tout pool accepte ; un défi expire après 600 secondes et une confirmation après un jour ; une suppression que le
+  pool dit échouée ne rend rien, pour qu'une confirmation ne soit jamais consommée deux fois. À placer sous
+  `Symfony\LockedStore` dès que plus d'un processus sert le site. `psr/cache` est suggéré.
 
 ## 0.1.1-alpha - 2026-12-16
 
