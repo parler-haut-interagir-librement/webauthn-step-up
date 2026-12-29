@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=ccf988f8a3bc49dc701060eca9991ac1133e481e91fbab80eb738f465d3ba0c9 -->
+<!-- phil-dev source-sha256=fb6f0d2fb63f2469de2b868a2a3cfedf81db3a42a5218f908e46685541e2d9b7 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,28 @@
 Tous les changements notables de `phil/webauthn-step-up` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2026-12-29
+
+### Sécurité
+
+- Exige `phil/webauthn` 0.2 : une clé d'accès qui se dit sauvegardée sans pouvoir l'être est refusée, de même qu'une
+  réponse avec un `topOrigin`, le signe d'un cadre d'une autre origine.
+- Une clé d'accès dont la possibilité d'être sauvegardée n'est plus celle de son inscription est refusée, sauf si
+  l'application dit par null ne pas la connaître.
+
+### Ajouté
+
+- `StoredCredential::$backupEligible` : si la clé d'accès a été inscrite comme pouvant être sauvegardée. Voir
+  [les clés d'accès](doc/fr/installation.md#les-clés-daccès).
+
+### Modifié
+
+- **Rupture.** `StoredCredential` prend tous ses arguments : `$signCount` et `$userHandle` perdent leur valeur par
+  défaut, et `$backupEligible` n'en a pas. Un argument oublié désactivait sa vérification sans rien dire ; null dit que
+  l'application ne connaît pas la valeur. Voir [Mise à niveau](doc/fr/upgrading.md#de-la-03-à-la-04).
+- Les dépendances de développement prennent `phil/webauthn-fixtures` 0.2, la version mineure publiée avec lui, et aucune
+  plus ancienne.
 
 ## 0.3.0-alpha - 2026-12-26
 
